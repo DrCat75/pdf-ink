@@ -2,7 +2,7 @@
   "name": "pdf-ink",
   "displayName": "PDF Ink",
   "description": "A Visual Studio Code PDF edit extension intended to work with touch pen displays",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "publisher": "niklehmann",
   "author": {
     "name": "Nik Lehmann"
@@ -44,6 +44,15 @@
   ],
   "main": "./extension.js",
   "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In untrusted workspaces the workspace value of `pdfInk.inkFolder` is ignored.",
+      "restrictedConfigurations": [
+        "pdfInk.inkFolder"
+      ]
+    }
+  },
   "contributes": {
     "customEditors": [
       {
@@ -78,6 +87,17 @@
           "when": "resourceExtname == .pdf"
         }
       ]
+    },
+    "configuration": {
+      "title": "PDF Ink",
+      "properties": {
+        "pdfInk.inkFolder": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "Where the ink files (`<name>.pdf.ink.json`) are stored.\n\n- *empty*: next to each PDF\n- *relative path*, e.g. `.pdf-ink`: in that folder of the workspace (repo), mirroring the PDF's sub-folders\n- *absolute path*: in that folder, mirroring the PDF's full path\n\nSet it in **Workspace** settings for a per-repo folder, or in **User** settings as the default for all repos. Ink saved earlier next to the PDF is still found."
+        }
+      }
     }
   },
   "scripts": {

@@ -82,4 +82,83 @@ body.panning .page { cursor: grabbing; }
 .page .hit { position: absolute; background: rgba(255, 200, 0, .38); mix-blend-mode: multiply; border-radius: 2px; }
 .page .hit.cur { background: rgba(255, 120, 0, .6); box-shadow: 0 0 0 1.5px rgba(230, 90, 0, .9); }
 
+/* text tools */
+#toolbar .hint { opacity: .65; padding: 0 6px; white-space: nowrap; flex: none; }
+body[data-tool=text] .page, body[data-tool=retext] .page, body[data-tool=select] .page { cursor: text; }
+.page canvas.txt { pointer-events: none; }
+.page .lineHover { position: absolute; pointer-events: none; border-radius: 2px; box-shadow: 0 0 0 1.5px var(--active); background: rgba(14,99,156,.08); }
+.page .txtEdit { position: absolute; z-index: 5; margin: 0; padding: 0; border: 0; border-radius: 0; resize: none; overflow: hidden;
+  outline: 1.5px dashed var(--active); outline-offset: 2px; box-sizing: content-box; overflow-wrap: anywhere;
+  user-select: text; -webkit-user-select: text; cursor: text; }
+
+/* signature */
+#toolbar .sigThumb { height: 24px; max-width: 90px; object-fit: contain; background: #fff; border-radius: 3px; padding: 1px 4px; flex: none; margin-right: 4px; }
+body[data-tool=sign] .page { cursor: copy; }
+.page .sel.resizable::after { content: ''; position: absolute; right: -6px; bottom: -6px; width: 10px; height: 10px; background: var(--active);
+  border: 1.5px solid #fff; border-radius: 2px; cursor: nwse-resize; }
+
+/* text box grip while typing */
+.page .txtGrip { position: absolute; z-index: 6; width: 18px; height: 18px; border-radius: 4px; background: var(--active); color: var(--active-fg);
+  display: flex; align-items: center; justify-content: center; cursor: move; touch-action: none; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.page .txtGrip svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* settings panel */
+#settings { position: fixed; top: 40px; z-index: 20; width: min(360px, calc(100vw - 12px)); padding: 12px 14px; box-sizing: border-box;
+  background: var(--bar-bg); border: 1px solid var(--bar-border); border-radius: 6px; box-shadow: 0 6px 20px rgba(0,0,0,.45); }
+#settings[hidden] { display: none; }
+#settings .h { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+#settings .sub { opacity: .7; margin-bottom: 10px; line-height: 1.4; }
+#settings code { font-family: var(--vscode-editor-font-family, monospace); font-size: 11px; }
+#settings .opt { display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; cursor: pointer; }
+#settings .opt input { margin: 2px 0 0; }
+#settings .opt b { font-weight: 500; display: block; }
+#settings .opt small { opacity: .6; display: block; margin-top: 1px; }
+#settings .field { display: flex; gap: 6px; margin: 0 0 4px 22px; }
+#settings .field.off { opacity: .45; }
+#settings input[type=text], #settings .field input { flex: 1; min-width: 0; font: inherit; color: var(--vscode-input-foreground, var(--bar-fg));
+  background: var(--vscode-input-background, #3c3c3c); border: 1px solid var(--vscode-input-border, transparent); border-radius: 3px;
+  padding: 4px 6px; outline: none; user-select: text; -webkit-user-select: text; }
+#settings .field input:focus { border-color: var(--vscode-focusBorder, #007fd4); }
+#settings .scope { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--bar-border); }
+#settings .scope[hidden] { display: none; }
+#settings .scope .lbl { opacity: .7; width: 100%; }
+#settings .scope label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+#settings .cur { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--bar-border); opacity: .85; word-break: break-all; }
+#settings #setNote { color: var(--vscode-notificationsInfoIcon-foreground, #3794ff); margin-top: 4px; }
+#settings #setNote:empty { display: none; }
+#settings .btns { display: flex; gap: 6px; align-items: center; margin-top: 12px; }
+#settings .btns .spacer { flex: 1; }
+#settings button { font: inherit; color: var(--bar-fg); background: var(--vscode-button-secondaryBackground, rgba(255,255,255,.08)); border: 0; border-radius: 3px;
+  padding: 4px 10px; cursor: pointer; }
+#settings button:hover { filter: brightness(1.15); }
+#settings button.primary { background: var(--active); color: var(--active-fg); }
+#settings button.link { background: none; padding: 4px 0; color: var(--vscode-textLink-foreground, #3794ff); }
+
+/* right-click menu */
+#ctx { position: fixed; z-index: 30; min-width: 150px; padding: 4px; background: var(--vscode-menu-background, var(--bar-bg));
+  color: var(--vscode-menu-foreground, var(--bar-fg)); border: 1px solid var(--vscode-menu-border, var(--bar-border)); border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+#ctx[hidden] { display: none; }
+#ctx .item { display: flex; justify-content: space-between; gap: 18px; padding: 4px 10px; border-radius: 4px; cursor: pointer; }
+#ctx .item:hover { background: var(--vscode-menu-selectionBackground, var(--active)); color: var(--vscode-menu-selectionForeground, var(--active-fg)); }
+#ctx .kbd { opacity: .6; }
+
+/* pdf.js text layer (from pdf_viewer.css, flattened): invisible text over the glyphs for selecting/copying */
+.page .textLayer { position: absolute; inset: 0; width: 100% !important; height: 100% !important; overflow: clip; opacity: 1; line-height: 1;
+  text-align: initial; letter-spacing: normal; word-spacing: normal; -webkit-text-size-adjust: none; text-size-adjust: none;
+  forced-color-adjust: none; transform-origin: 0 0; caret-color: CanvasText; z-index: 0; pointer-events: none;
+  --min-font-size: 1; --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size)); --min-font-size-inv: calc(1 / var(--min-font-size)); }
+body[data-tool=select] .page .textLayer { pointer-events: auto; }
+.textLayer span, .textLayer br { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%;
+  -webkit-user-select: text; user-select: text; }
+.textLayer > :not(.markedContent), .textLayer .markedContent span:not(.markedContent) { z-index: 1; --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height)); --scale-x: 1; --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv)); }
+.textLayer .markedContent { display: contents; }
+.textLayer span[role="img"] { -webkit-user-select: none; user-select: none; cursor: default; }
+.textLayer ::selection { background: rgba(0, 90, 255, .3); color: transparent; }
+.textLayer br::selection { background: transparent; }
+.textLayer .endOfContent { display: block; position: absolute; inset: 100% 0 0; z-index: 0; cursor: default; -webkit-user-select: none; user-select: none; }
+.textLayer.selecting .endOfContent { top: 0; }
+
 #msg { position: absolute; top: 45%; width: 100%; text-align: center; opacity: .7; }

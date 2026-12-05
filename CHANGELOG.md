@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+- Select text (`I`, next to Pan): select the PDF's text and copy it with ⌘C / Ctrl+C or right-click → Copy.
+- Text boxes (`T`): type notes anywhere on the page. Click to select (recolor, font size, Delete), drag to move, click again to edit; lasso them together with ink.
+- Edit PDF text (`R`): click a line of the PDF and change it (cover & replace, kept in the sidecar, baked in on Export).
+- Signature (`G`): upload your signature once (transparent PNG, or a photo on white paper, which is made transparent), then place, move and resize it on any PDF.
+- Where the `.ink.json` files are stored is now configurable, per workspace/repository or globally: ⚙ Settings panel in the toolbar, or the `pdfInk.inkFolder` setting. The ink file moves along when the setting changes.
+- A failed save no longer blocks later saves.
+
 ## 0.3.1
 - README: demo animation (writing, lasso, eraser, find, table of contents next to code).
 
